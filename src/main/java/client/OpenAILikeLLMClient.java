@@ -42,7 +42,7 @@ public class OpenAILikeLLMClient implements LLMClient {
         // 2. 构造整体请求
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(apiUrl))
-                .header("Content-Type", "applicant/json")
+                .header("Content-Type", "applicantion/json")
                 .header("Authorization", "Bearer " + apiKey)
                 .timeout(Duration.ofSeconds(60))
                 .POST(HttpRequest.BodyPublishers.ofString(requestPayload))
@@ -97,23 +97,23 @@ public class OpenAILikeLLMClient implements LLMClient {
 
         JsonArray messageArray = new JsonArray();
 
-        JsonObject systemMessage = new JsonObject();
-        systemMessage.addProperty("role", "system");
-        systemMessage.addProperty("content", "你是一个有用的人工助手");
-        messageArray.add(systemMessage);
-
         JsonObject userMessage = new JsonObject();
         userMessage.addProperty("role", "user");
         userMessage.addProperty("content", prompt);
         messageArray.add(userMessage);
 
         root.add("messages", messageArray);
-        root.addProperty("temperature", 0.2);
+        root.addProperty("temperature", 0.1);
         root.addProperty("max_tokens", 1024);
         root.addProperty("top_p", 1);
         root.addProperty("stream", false);
         root.addProperty("presence_penalty", 0.0);
         root.addProperty("frequency_penalty", 0.0);
+
+        JsonArray stopArray = new JsonArray();
+        stopArray.add("Observation:");
+        stopArray.add("\nObservation:");
+        root.add("stop", stopArray);
 
         return gson.toJson(root);
     }
