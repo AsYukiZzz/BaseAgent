@@ -21,5 +21,7 @@ class LLMToolTest {
         System.out.println(toolRegistry.getToolNameList());
         System.out.println(toolRegistry.getToolDescList());
         System.out.println(toolRegistry.getTool("CurrentTime").execute());
+        System.out.println(toolRegistry.getTool("RandomNumber").execute());
+        System.out.println(toolRegistry.getTool("SystemInfo").execute());
     }
 }
