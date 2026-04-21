@@ -20,7 +20,7 @@ public class CurrentTimeTool implements LLMTool {
     }
 
     @Override
-    public String execute() {
+    public String execute(Object o) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         return "当前时间是: " + now.format(formatter);

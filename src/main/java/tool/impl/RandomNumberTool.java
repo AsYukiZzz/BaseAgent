@@ -19,7 +19,7 @@ public class RandomNumberTool implements LLMTool {
     }
 
     @Override
-    public String execute() {
+    public String execute(Object o) {
         Random random = new Random();
         int randomNumber = random.nextInt(100) + 1;
         return "生成的随机数是: " + randomNumber;

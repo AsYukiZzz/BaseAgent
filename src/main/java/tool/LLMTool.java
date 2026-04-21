@@ -18,5 +18,5 @@ public interface LLMTool {
     /**
      * 执行工具
      */
-    String execute();
+    String execute(Object o);
 }

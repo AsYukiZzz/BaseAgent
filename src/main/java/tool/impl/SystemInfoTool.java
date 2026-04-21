@@ -18,7 +18,7 @@ public class SystemInfoTool implements LLMTool {
     }
 
     @Override
-    public String execute() {
+    public String execute(Object o) {
         String osName = System.getProperty("os.name");
         String osVersion = System.getProperty("os.version");
         String osArch = System.getProperty("os.arch");
