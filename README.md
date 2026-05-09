@@ -1,6 +1,6 @@
 # BaseAgent
 
-Java Agent 实现框架，支持 ReAct 和 PlanExecution 两种模式。
+Java Agent 实现框架，支持 ReAct 和 CodeAct 两种模式（目前仅实现 ReAct）。
 
 ## 项目结构
 
